@@ -12,15 +12,19 @@ enum STATE { DEAD = 0, ALIVE = 1};
 typedef enum STATE State;
 // 0: dead, 1: alive - 1byte = 8 bits < 2^7
 
-// stack
-char grid[HEIGHT][WIDTH] = {0}; //default enum1 DEAD
+char grid1[HEIGHT * WIDTH] = {0};
+char grid2[HEIGHT * WIDTH] = {0};
+char *current = grid1;
+char *next_state = grid2;
 
-void render_sqgrid(){
+#define GET(r, c) current[(r)*WIDTH + (c)]
+
+void render_grid(){
     //int alive = 0;
 
     for (int i=0; i<HEIGHT; i++){
         for (int j=0; j<WIDTH; j++){
-            if (grid[i][j] == ALIVE){
+            if (GET(i, j) == ALIVE){
                 //alive++;
                 printf(" %c ", CELL);
             } else {
@@ -35,16 +39,34 @@ void render_sqgrid(){
 void init_grid(){
     for (int i=0; i<HEIGHT; i++){
         for (int j=0; j<WIDTH; j++){
-            grid[i][j] = DEAD;
+            GET(i, j) = DEAD;
         }
     }
 }
 
 int num_alive(){}
 
-int count_neighbors(){
-    // abstraction
+int count_neighbors(const char* current, int row, int col){
     // wrap bounds as torus
+    //safety
+    if (!(0 <= row && row < HEIGHT)) fprintf(stderr, "Invalid cell.");
+    if (!(0 <= col && col < WIDTH)) fprintf(stderr, "Invalid cell.");
+
+    int count = 0;
+    for (int dh=-1; dh<=1; dh++){
+        for (int dv=-1; dv<=1; dv++){
+            if (dv ==0 && dh ==0) continue; //skip cell itself
+            // wrap bounds as torus
+            // Turing Complete only if infinite board
+            int r = (row + dh + HEIGHT) % HEIGHT;
+            int c = (col + dv + WIDTH) % WIDTH;
+            if (GET(r, c) == ALIVE){
+                count++;
+            }
+        }
+    }
+    return count;
+
 
 }
 
@@ -58,7 +80,10 @@ void get_next_state(const char *current, char *new){
 
 int main(void){
     init_grid();
-    grid[0][0] = ALIVE;
-    render_sqgrid();
+    current[1] = ALIVE;
+    char** p = &current;
+    int a = count_neighbors(*p, 0, 0);
+    render_grid();
+    printf("%d", a);
     //usleep();
 }
