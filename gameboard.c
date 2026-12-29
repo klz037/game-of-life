@@ -12,7 +12,7 @@ enum STATE { DEAD = 0, ALIVE = 1};
 typedef enum STATE State;
 // 0: dead, 1: alive - 1byte = 8 bits < 2^7
 
-char grid1[HEIGHT * WIDTH] = {0};
+char grid1[HEIGHT * WIDTH] = {0}; // stack arrays max: ~1000 chars < 1048576 1mb limit for Windows
 char grid2[HEIGHT * WIDTH] = {0};
 char *current = grid1;
 char *next_state = grid2; // temp buffer
@@ -101,21 +101,20 @@ void get_next_state(const char *current, char *next_state){
 int main(void){
     init_grid();
     current[1] = ALIVE;
-    current[0] = ALIVE;
-    current[2] = ALIVE;
-    render_grid();
-    int a = count_neighbors(current, 0, 0);
+    current[9] = ALIVE;
+    current[17] = ALIVE;
 
-    for (int i=0; i<5; i++){
+    printf("\x1b[2J\x1b[1;32m\x1b[?25l");
+    for (int i=0; i<20; i++){
+        printf("\x1b[H");
+        render_grid();
+        Sleep(250); //ms 
+
         get_next_state(current, next_state);
         char *temp = current;
         current = next_state;
         next_state = temp; // only need the memory address space
-        printf("\n");
-        render_grid();
     }
    
-    
-    printf("%d", a);
-    //usleep();
+    printf("\x1b[0m");
 }
