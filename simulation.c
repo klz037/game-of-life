@@ -12,11 +12,14 @@ int main(void){
     char *current = grid1;
     char *next_state = grid2; // temp buffer
 
+    printf("\x1b[2J\x1b[1;32m\x1b[?25l");
 
     init_grid(current);
-    generate_glider(current);
+    generate_KLZ(current);
+    render_grid(current);
+    Sleep(5000);
       
-    printf("\x1b[2J\x1b[1;32m\x1b[?25l");
+    int gen = 0;
     while (true){
         int alive_cells = get_next_state(current, next_state);
         char *temp = current;
@@ -24,13 +27,14 @@ int main(void){
         next_state = temp;
 
         if (alive_cells == 0){
+            printf("\n Generation: %d", gen);
             printf("\n All cells have died.\n");
             break;
         }
 
         printf("\x1b[H");
         render_grid(current);
-        Sleep(100);
+        Sleep(250);
     }
    
     printf("\x1b[0m");

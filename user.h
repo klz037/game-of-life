@@ -12,5 +12,6 @@ enum STATE { DEAD = 0, ALIVE = 1 };
 
 void generate_K(char *board);
 void generate_glider(char *board);
+void generate_KLZ(char *grid);
 
 #endif
