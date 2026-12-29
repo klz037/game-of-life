@@ -104,17 +104,18 @@ int main(void){
     current[0] = ALIVE;
     current[2] = ALIVE;
     render_grid();
-    printf("\n");
     int a = count_neighbors(current, 0, 0);
 
-
-    get_next_state(current, next_state);
-    char *temp = current;
-    current = next_state;
-    next_state = temp; // only need the memory address space
+    for (int i=0; i<5; i++){
+        get_next_state(current, next_state);
+        char *temp = current;
+        current = next_state;
+        next_state = temp; // only need the memory address space
+        printf("\n");
+        render_grid();
+    }
+   
     
-    
-    render_grid();
     printf("%d", a);
     //usleep();
 }
