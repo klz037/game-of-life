@@ -2,6 +2,7 @@
 #include "gameboard.h"
 #include <windows.h>
 #include <stdio.h>
+#include <stdbool.h>
 
 
 int main(void){
@@ -13,18 +14,23 @@ int main(void){
 
 
     init_grid(current);
-    generate_K(current);
+    generate_glider(current);
       
     printf("\x1b[2J\x1b[1;32m\x1b[?25l");
-    for (int i=0; i<20; i++){
-        printf("\x1b[H");
-        render_grid(current);
-        Sleep(250); //ms 
-
-        get_next_state(current, next_state);
+    while (true){
+        int alive_cells = get_next_state(current, next_state);
         char *temp = current;
         current = next_state;
         next_state = temp;
+
+        if (alive_cells == 0){
+            printf("\n All cells have died.\n");
+            break;
+        }
+
+        printf("\x1b[H");
+        render_grid(current);
+        Sleep(100);
     }
    
     printf("\x1b[0m");

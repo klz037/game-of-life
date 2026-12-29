@@ -56,12 +56,17 @@ int count_neighbors(const char* current, int row, int col){
 }
 
 // double buffering:
-void get_next_state(const char *current, char *next_state){
+int get_next_state(const char *current, char *next_state){
     // compiler prevent mutation of current
     // swap pointers when done
     // switch (num_alive on neighbors for cell)
+    int  num_cells_alive = 0;
     for (int r=0; r<HEIGHT; r++){
         for (int c=0; c<WIDTH; c++){
+            if (current[GET(r, c)] == ALIVE){
+                num_cells_alive++;
+            }
+
             int alive = count_neighbors(current, r, c); //uncorrupted for next_state
 
             switch(alive){
@@ -82,5 +87,6 @@ void get_next_state(const char *current, char *next_state){
     current = next_state;
     next_state = temp; // only need the memory address space
     only swaps local copies */
+    return num_cells_alive;
 }
 
