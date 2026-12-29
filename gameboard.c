@@ -15,16 +15,16 @@ typedef enum STATE State;
 char grid1[HEIGHT * WIDTH] = {0};
 char grid2[HEIGHT * WIDTH] = {0};
 char *current = grid1;
-char *next_state = grid2;
+char *next_state = grid2; // temp buffer
 
-#define GET(r, c) current[(r)*WIDTH + (c)]
+#define GET(r, c) ((r)*WIDTH + (c))
 
 void render_grid(){
     //int alive = 0;
 
     for (int i=0; i<HEIGHT; i++){
         for (int j=0; j<WIDTH; j++){
-            if (GET(i, j) == ALIVE){
+            if (current[GET(i, j)] == ALIVE){
                 //alive++;
                 printf(" %c ", CELL);
             } else {
@@ -39,7 +39,7 @@ void render_grid(){
 void init_grid(){
     for (int i=0; i<HEIGHT; i++){
         for (int j=0; j<WIDTH; j++){
-            GET(i, j) = DEAD;
+            current[GET(i, j)] = DEAD;
         }
     }
 }
@@ -60,29 +60,60 @@ int count_neighbors(const char* current, int row, int col){
             // Turing Complete only if infinite board
             int r = (row + dh + HEIGHT) % HEIGHT;
             int c = (col + dv + WIDTH) % WIDTH;
-            if (GET(r, c) == ALIVE){
+            if (current[GET(r, c)] == ALIVE){
                 count++;
             }
         }
     }
     return count;
-
-
 }
 
 // double buffering:
-void get_next_state(const char *current, char *new){
+void get_next_state(const char *current, char *next_state){
     // compiler prevent mutation of current
     // swap pointers when done
     // switch (num_alive on neighbors for cell)
+    for (int r=0; r<HEIGHT; r++){
+        for (int c=0; c<WIDTH; c++){
+            int alive = count_neighbors(current, r, c); //uncorrupted for next_state
+
+            switch(alive){
+                case 2:
+                    next_state[GET(r, c)] = current[GET(r,c)];
+                    break;
+                case 3:
+                    next_state[GET(r,c)] = ALIVE;
+                    break;
+                default:
+                    next_state[GET(r,c)] = DEAD;
+                    break;
+            }
+        }
+    }
+    /*
+    char *temp = current;
+    current = next_state;
+    next_state = temp; // only need the memory address space
+    only swaps local copies */
 }
 
 
 int main(void){
     init_grid();
     current[1] = ALIVE;
-    char** p = &current;
-    int a = count_neighbors(*p, 0, 0);
+    current[0] = ALIVE;
+    current[2] = ALIVE;
+    render_grid();
+    printf("\n");
+    int a = count_neighbors(current, 0, 0);
+
+
+    get_next_state(current, next_state);
+    char *temp = current;
+    current = next_state;
+    next_state = temp; // only need the memory address space
+    
+    
     render_grid();
     printf("%d", a);
     //usleep();
