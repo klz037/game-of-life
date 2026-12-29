@@ -2,11 +2,11 @@
 #include <stdlib.h>
 #include <windows.h>
 
-#define HEIGHT 8
-#define WIDTH 8 
+#define HEIGHT 16
+#define WIDTH 32
 
-#define BG '-'
-#define CELL '*'
+#define BG '.'
+#define CELL 254
 
 enum STATE { DEAD = 0, ALIVE = 1};
 typedef enum STATE State;
@@ -100,9 +100,11 @@ void get_next_state(const char *current, char *next_state){
 
 int main(void){
     init_grid();
-    current[1] = ALIVE;
-    current[9] = ALIVE;
-    current[17] = ALIVE;
+    current[GET(3, 2)] = ALIVE;
+    current[GET(4, 3)] = ALIVE;
+    current[GET(3, 4)] = ALIVE;
+    current[GET(2, 4)] = ALIVE;
+    current[GET(4, 4)] = ALIVE;
 
     printf("\x1b[2J\x1b[1;32m\x1b[?25l");
     for (int i=0; i<20; i++){

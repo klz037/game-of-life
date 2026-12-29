@@ -6,5 +6,7 @@ int main(void){
     printf("\x1b[1;32m");
     printf("\x1b[2J");
     printf(":)");
+    char c = 0xFE;
+    printf("%c\n", c);
     return 0;
 }
