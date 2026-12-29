@@ -9,3 +9,7 @@
 - `live cell with 2 or 3 + neighbors stays alive`
 - `live cell with >3 neighbors dies`
 - `dead cell with 3 exactly 3 live neighbors revives`
+
+`wip: choreography via starting configs`
+- `symmetric, drama, longevity, geometry, movement breadth, periodic oscillating rhythm`
+`making an algorithm to select beautiful performances on these grading weights`
